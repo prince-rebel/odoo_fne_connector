@@ -29,7 +29,7 @@ $ErrorActionPreference = 'Stop'
 
 # ======================= CONFIGURATION (a adapter une seule fois) =======================
 $ModuleName   = 'odoo_fne_connector'
-$RepoUrl      = 'A_REMPLACER_PAR_URL_DU_DEPOT_GITHUB'   # depot public : pas de cle necessaire
+$RepoUrl      = 'https://github.com/prince-rebel/odoo_fne_connector.git'   # depot public : pas de cle necessaire
 $OdooRoot     = 'C:\Program Files\Odoo19'
 $AddonsPath   = Join-Path $OdooRoot 'server\odoo\addons'      # dossier ou le module est installe
 $Python       = Join-Path $OdooRoot 'python\python.exe'
