@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_move_form_inherit_fne_main" model="ir.ui.view">
+            <field name="name">account.move.form.inherit.fne.main</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//header" position="inside">
+                    <field name="fne_sent" invisible="1"/>
+                    <field name="fne_warning" invisible="1"/>
+
+                    <button name="action_send_to_fne"
+                            string="Créer FNE"
+                            type="object"
+                            class="btn-primary"
+                            invisible="fne_sent or state in ('draft', 'cancel')"/>
+
+                    <button name="action_open_fne_link"
+                            string="Voir FNE"
+                            type="object"
+                            class="oe_highlight"
+                            invisible="not fne_sent"/>
+                </xpath>
+
+                <xpath expr="//sheet" position="before">
+                    <field name="fne_blocking_text" invisible="1"/>
+                    <field name="fne_error" invisible="1"/>
+                    <div class="alert alert-danger mb-0" role="alert"
+                         invisible="not fne_blocking_text">
+                        <strong>FNE : à corriger avant l'envoi</strong><br/>
+                        <field name="fne_blocking_text" readonly="1" nolabel="1"/>
+                    </div>
+                    <div class="alert alert-warning mb-0" role="alert"
+                         invisible="not fne_error or fne_sent">
+                        <strong>Dernière erreur FNE :</strong>
+                        <field name="fne_error" readonly="1" nolabel="1"/>
+                    </div>
+                    <div class="alert alert-warning mb-0" role="alert"
+                         invisible="not fne_warning">
+                        La DGI a renvoyé un avertissement pour cette facture.
+                    </div>
+                </xpath>
+
+                <xpath expr="//group[@id='header_right_group']" position="inside">
+                    <field name="modes_paiement" string="Méthode de paiement (FNE)"
+                           readonly="fne_sent"/>
+                    <field name="fne_objet_marche" string="Objet du marché"
+                           readonly="fne_sent"
+                           placeholder="Repris du devis, modifiable avant la certification"/>
+                </xpath>
+
+                <xpath expr="//notebook" position="inside">
+                    <page string="FNE / DGI" name="fne_details" invisible="not fne_sent">
+                        <group>
+                            <group string="Certification">
+                                <field name="fne_reference_dgi" readonly="1"/>
+                                <field name="invoice_id_from_fne" readonly="1"/>
+                                <field name="fne_datetime" readonly="1"/>
+                                <field name="fne_objet_marche" readonly="1"/>
+                                <field name="fne_balance_sticker" readonly="1"/>
+                                <field name="fne_verification_url" widget="url" readonly="1"/>
+                            </group>
+                            <group string="QR code de vérification">
+                                <field name="fne_qr_img" widget="html" nolabel="1" readonly="1"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+
+            </field>
+        </record>
+
+        <record id="view_invoice_tree_inherit_fne" model="ir.ui.view">
+            <field name="name">account.move.tree.inherit.fne</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//list" position="attributes">
+                    <attribute name="decoration-success">fne_sent</attribute>
+                </xpath>
+                <xpath expr="//field[@name='state']" position="after">
+                    <field name="fne_sent" invisible="1"/>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tax_form_inherit_fne" model="ir.ui.view">
+        <field name="name">account.tax.form.inherit.fne</field>
+        <field name="model">account.tax</field>
+        <field name="inherit_id" ref="account.view_tax_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='type_tax_use']" position="after">
+                <field name="fne_tax_code"/>
+                <div class="text-muted" colspan="2" invisible="not fne_tax_code">
+                    La FNE n'accepte pas de ligne sans TVA : une ligne exonérée porte une taxe à 0 %
+                    avec le code TVAC (convention) ou TVAD (exonération légale, ex. main d'oeuvre).
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>
