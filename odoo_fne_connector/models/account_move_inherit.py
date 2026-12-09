@@ -1,3 +1,4 @@
+import json
 import logging
 import re
 import requests
@@ -795,6 +796,10 @@ class AccountMove(models.Model):
                         raise UserError("\n".join(errors))
                     if inv.move_type == 'out_invoice':
                         payload = inv._prepare_base_payload("sale")
+                        if _mode == 'test':
+                            # Diagnostic : contenu exact envoyé à la DGI (mode test uniquement)
+                            _logger.info("[FNE] Payload JSON %s : %s", inv.name,
+                                         json.dumps(payload, ensure_ascii=False))
                         data = inv._request_fne("POST", endpoint_sign, headers, json_body=payload)
                         inv._apply_sign_success(data)
                     elif inv.move_type == 'out_refund':
