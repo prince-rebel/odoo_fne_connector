@@ -108,8 +108,8 @@ try {
     # Le Traceback de l'avertissement PostgreSQL 12 (< 13) est connu et sans gravite : on l'ignore
     if ($hasErrors) {
         $real = Select-String -Path $LogFile -Pattern 'CRITICAL|Failed to load registry' -Quiet
-        $tb   = Select-String -Path $LogFile -Pattern 'Traceback \(most recent call last\)' -Context 0,12 |
-                Where-Object { ($_.Context.PostContext -join ' ') -notmatch 'Postgres version|MIN_PG_VERSION|sql_db.py' }
+        $tb   = Select-String -Path $LogFile -Pattern 'Traceback \(most recent call last\)' -Context 0,20 |
+                Where-Object { ($_.Context.PostContext -join ' ') -notmatch 'Postgres version|MIN_PG_VERSION' }
         $hasErrors = $real -or [bool]$tb
     }
     if ($code -ne 0 -or $hasErrors) { $failed = $true }
